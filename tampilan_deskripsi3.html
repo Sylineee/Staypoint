@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Apartemen</title>
+  <link rel="stylesheet" href="tampilan_deskripsi3.css">
+
+</head>
+<body>
+<a href="tampilan_utama.html" class="return-btn">&#8592; Kembali</a>
+
+<div class="container">
+  <!-- Detail Apartemen -->
+  <div class="detail">
+    <img id="aptImg" src="" alt="Gambar Apartemen">
+    <h2 id="aptTitle"></h2>
+    <div class="info">
+      <div class="left-info">
+        <p><strong>Lokasi:</strong> <span id="aptLocation"></span></p>
+        <p><strong>Luas:</strong> <span id="aptSize"></span></p>
+        <p><strong>Unit:</strong> <span id="aptUnit"></span></p>
+        <p><strong>Harga Jual:</strong> <span id="aptHargaJual"></span></p>
+        <p><strong>Harga Sewa:</strong> <span id="aptHargaSewa"></span></p>
+        <p><strong>Kapasitas:</strong> <span id="aptKapasitas"></span></p>
+      </div>
+      <div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Booking -->
+  <div class="booking">
+    <h3>Form Booking</h3>
+    <form>
+      <label>Nama Lengkap</label>
+      <input type="text" placeholder="Masukkan nama anda" required>
+
+      <label>Email</label>
+      <input type="email" placeholder="contoh@email.com" required>
+
+      <label>Pilih Tipe</label>
+      <select id="tipe" required>
+        <option value="sewa">Sewa</option>
+        <option value="jual">Jual</option>
+      </select>
+
+      <label id="hargaLabel">Harga:</label>
+      <input type="text" id="hargaTipe" readonly>
+
+      <button type="submit">Booking Sekarang</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const data = {
+    modern: {
+      img: "kamar_apartemen2.jpg",
+      title: "Apartemen Modern Minimalis",
+      location: "Jakarta Selatan",
+      size: "45 m²",
+      unit: "1 bedroom",
+      kapasitas: "2 orang",
+      hargaJual: "Rp 750.000.000",
+      hargaSewa: "Rp 5.000.000 / bulan"
+    },
+    scandi: {
+      img: "kamar_apartemen_scandinavian.jpg",
+      title: "Apartemen Scandinavian",
+      location: "Jakarta Barat",
+      size: "75 m²",
+      unit: "2 bedroom",
+      kapasitas: "4 orang",
+      hargaJual: "Rp 1.200.000.000",
+      hargaSewa: "Rp 8.500.000 / bulan"
+    },
+    japandi: {
+      img: "kamar_apartemen_japandi1.jpg",
+      title: "Apartemen Japandi Elegan",
+      location: "Jakarta Pusat",
+      size: "120 m²",
+      unit: "3 bedroom",
+      kapasitas: "6 orang",
+      hargaJual: "Rp 2.500.000.000",
+      hargaSewa: "Rp 15.000.000 / bulan"
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const apt = params.get("apt");
+  const apartemen = data[apt];
+
+  if (apartemen) {
+    document.getElementById("aptImg").src = apartemen.img;
+    document.getElementById("aptImg").alt = apartemen.title;
+    document.getElementById("aptTitle").textContent = apartemen.title;
+    document.getElementById("aptLocation").textContent = apartemen.location;
+    document.getElementById("aptSize").textContent = apartemen.size;
+    document.getElementById("aptUnit").textContent = apartemen.unit;
+    document.getElementById("aptHargaJual").textContent = apartemen.hargaJual;
+    document.getElementById("aptHargaSewa").textContent = apartemen.hargaSewa;
+    document.getElementById("aptKapasitas").textContent = apartemen.kapasitas;
+
+    // Update harga otomatis saat pilih tipe
+    const tipeSelect = document.getElementById("tipe");
+    const hargaTipe = document.getElementById("hargaTipe");
+
+    tipeSelect.addEventListener("change", () => {
+      if (tipeSelect.value === "sewa") {
+        hargaTipe.value = apartemen.hargaSewa;
+      } else if (tipeSelect.value === "jual") {
+        hargaTipe.value = apartemen.hargaJual;
+      } else {
+        hargaTipe.value = "";
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
